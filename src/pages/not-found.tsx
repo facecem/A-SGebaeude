@@ -1,21 +1,20 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { useSeo } from "@/hooks/useSeo";
+import { Eyebrow, PrimaryButton, img, useNav } from "@/components/site";
 
 export default function NotFound() {
+  useSeo({ title: "Seite nicht gefunden", description: "Diese Seite existiert nicht.", path: "/404" });
+  const nav = useNav();
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <section className="relative min-h-[80vh] flex items-center overflow-hidden bg-[#0e1f33] px-5 lg:px-8 pt-32 pb-20">
+      <img src={img("photo-1538474705339-e87de81450e8", 1600)} alt="" className="absolute inset-0 w-full h-full object-cover opacity-20" />
+      <div className="relative max-w-7xl mx-auto w-full">
+        <Eyebrow light>Fehler 404</Eyebrow>
+        <h1 className="text-white text-6xl lg:text-9xl mt-3 mb-6">
+          Hier ist leider<br /><span className="text-[#e8621a]">nichts verlegt.</span>
+        </h1>
+        <p className="text-white/75 text-lg mb-10 max-w-md">Die Seite gibt es nicht (mehr). Zurück zur Startseite?</p>
+        <PrimaryButton onClick={() => nav("/")}>Zur Startseite</PrimaryButton>
+      </div>
+    </section>
   );
 }

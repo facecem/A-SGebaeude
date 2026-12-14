@@ -22,7 +22,6 @@ import Impressum from "@/pages/Impressum";
 import Datenschutz from "@/pages/Datenschutz";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CookieBanner from "@/components/layout/CookieBanner";
 
 const queryClient = new QueryClient();
 
@@ -46,7 +45,6 @@ function Router() {
         </AnimatePresence>
       </main>
       <Footer />
-      <CookieBanner />
     </div>
   );
 }

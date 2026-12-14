@@ -1,254 +1,47 @@
 import { useLocation } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useCallback, useRef } from "react";
-import {
-  Flame, Droplets, Thermometer, Leaf, Wind, AlertTriangle,
-  Zap, Wrench, ClipboardList, MapPin, Phone, Mail,
-  ChevronLeft, ChevronRight, ArrowRight
-} from "lucide-react";
-import { useScrollReveal, useCountUp } from "@/hooks/useScrollReveal";
+import { motion } from "framer-motion";
+import { ArrowRight, Phone, Mail, MapPin, Check } from "lucide-react";
+import { BgVideo, img, reveal, VIDEOS } from "@/components/site";
 import { useSeo } from "@/hooks/useSeo";
 import ObfuscatedEmail from "@/components/ObfuscatedEmail";
+import vaillantLogo from "@/assets/brands/vaillant.svg";
+import viessmannLogo from "@/assets/brands/viessmann.svg";
+import buderusLogo from "@/assets/brands/buderus.svg";
+import boschLogo from "@/assets/brands/bosch.svg";
+import stiebelEltronLogo from "@/assets/brands/stiebel-eltron.svg";
 
-const slides = [
-  {
-    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80",
-    tag: "Ihr Fachbetrieb für Gebäudetechnik",
-    heading1: "Heizung.",
-    heading2: "Sanitär.",
-    accent: "Aus einer Hand.",
-    sub: "Von der Wartung bis zur kompletten Neuanlage – wir sorgen dafür, dass Ihr Gebäude warm, sicher und effizient bleibt.",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=1400&q=80",
-    tag: "Heizungsanlagen & Wartung",
-    heading1: "Effizienz.",
-    heading2: "Komfort.",
-    accent: "Das ganze Jahr.",
-    sub: "Moderne Heizungssysteme, hydraulischer Abgleich und jährliche Wartungsverträge für den sorgenfreien Betrieb.",
-  },
-  {
-    img: "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=1400&q=80",
-    tag: "24/7 Notdienst",
-    heading1: "Schnell.",
-    heading2: "Zuverlässig.",
-    accent: "Immer für Sie da.",
-    sub: "Heizungsausfall oder Rohrbruch? Unser Notdienst ist rund um die Uhr erreichbar – wir kommen sofort.",
-  },
-];
+const VIDEO_BAD = VIDEOS.badewanne;
+
+const HERO_VIDEOS = [VIDEOS.dusche, VIDEOS.thermostat, VIDEOS.bad];
+
+/* Echte Referenzfotos von AS (z. B. in public/projekte/ ablegen). Leer = Bereich ausgeblendet.
+   Beispiel: { src: "/projekte/bad-herzogenrath.jpg", what: "Badsanierung", where: "Herzogenrath" } */
+const PROJEKTE: { src: string; what: string; where: string }[] = [];
 
 const services = [
-  { Icon: Flame, title: "Heizungsanlagen", desc: "Wartung, Reparatur und Neuinstallation aller Heizungssysteme – Gas, Öl, Wärmepumpe, Solar.", cta: "Mehr erfahren", page: "/leistungen" },
-  { Icon: Droplets, title: "Sanitär & Rohrleitungen", desc: "Badinstallationen, Rohrbrüche, Leckortung und Rohrerneuerung – schnell und fachgerecht.", cta: "Mehr erfahren", page: "/leistungen" },
-  { Icon: Thermometer, title: "Heizungswartung", desc: "Jährliche Wartungsverträge für einen sicheren, effizienten und störungsfreien Betrieb.", cta: "Mehr erfahren", page: "/leistungen" },
-  { Icon: Leaf, title: "Energieeffizienz", desc: "Hydraulischer Abgleich, Pumpentausch, Thermostate – sparen Sie Energie und Heizkosten.", cta: "Mehr erfahren", page: "/leistungen" },
-  { Icon: Wind, title: "Lüftung & Klima", desc: "Lüftungsanlagen mit Wärmerückgewinnung, Klimatisierung und Trinkwassererwärmung.", cta: "Mehr erfahren", page: "/leistungen" },
-  { Icon: AlertTriangle, title: "Notdienst 24/7", desc: "Heizungsausfall oder Rohrbruch? Wir sind auch außerhalb der Öffnungszeiten für Sie da.", cta: "Jetzt anrufen", page: "/anfrage" },
+  { title: "Heizungsanlagen", text: "Gas, Öl, Hybrid – Neuanlage, Austausch und Reparatur.", photo: "photo-1764677367365-d56787922d83", href: "/leistungen", wide: true },
+  { title: "Wärmepumpen", text: "Planung, Einbau und Förderberatung.", photo: "photo-1700124113583-81aa99ea2aa2", href: "/waermepumpen" },
+  { title: "Bad & Sanitär", text: "Vom Rohrbruch bis zum neuen Bad.", photo: "photo-1631889993959-41b4e9c6e3c5", href: "/leistungen" },
+  { title: "Wartung", text: "Jährlicher Check, weniger Ausfälle.", photo: "photo-1518276779712-dfdcb9daa7a1", href: "/leistungen" },
+  { title: "Fußbodenheizung", text: "Behagliche Wärme, niedrige Vorlauftemperatur.", photo: "photo-1667491295131-c6ccecd35f65", href: "/leistungen" },
+  { title: "Lüftung & Klima", text: "Frische Luft mit Wärmerückgewinnung.", photo: "photo-1615309662243-70f6df917b59", href: "/leistungen" },
+  { title: "Notdienst 24/7", text: "Heizung aus? Rohr geplatzt? Wir kommen.", photo: "photo-1558618666-fcd25c85cd64", href: "tel:+4917630447514", wide: true, urgent: true },
 ];
 
-const usps = [
-  { Icon: Zap, title: "Schnelle Reaktionszeit", sub: "Notfälle werden vorrangig behandelt" },
-  { Icon: Wrench, title: "Eigene Monteure", sub: "Keine Subunternehmer – alles aus einer Hand" },
-  { Icon: ClipboardList, title: "Festpreisangebot", sub: "Transparent & ohne Überraschungen" },
-  { Icon: MapPin, title: "Regional & persönlich", sub: "Kein Call-Center – direkt zum Betrieb" },
+const steps = [
+  { n: "01", title: "Anfrage", text: "Online oder per Telefon – Sie schildern kurz Ihr Vorhaben." },
+  { n: "02", title: "Termin vor Ort", text: "Wir schauen uns alles an und beraten Sie ehrlich." },
+  { n: "03", title: "Festpreis", text: "Sie erhalten ein transparentes Angebot ohne Überraschungen." },
+  { n: "04", title: "Umsetzung", text: "Eigene Monteure, saubere Baustelle, pünktliche Übergabe." },
 ];
 
-function StatItem({ target, label, suffix = "", trigger }: { target: number; label: string; suffix?: string; trigger: boolean }) {
-  const count = useCountUp(target, 1400, trigger);
-  return (
-    <div className="text-center sm:text-left">
-      <strong className="block font-serif text-4xl text-white leading-none">
-        {count}{suffix}
-      </strong>
-      <span className="text-xs uppercase tracking-widest text-white/50 mt-1 block">{label}</span>
-    </div>
-  );
-}
-
-function HeroCarousel() {
-  const [index, setIndex] = useState(0);
-  const [dir, setDir] = useState(1);
-  const [, setLocation] = useLocation();
-  const navigate = (href: string) => { setLocation(href); window.scrollTo({ top: 0, behavior: "smooth" }); };
-
-  const go = useCallback((next: number, direction: number) => {
-    setDir(direction);
-    setIndex((next + slides.length) % slides.length);
-  }, []);
-
-  useEffect(() => {
-    const id = setInterval(() => go(index + 1, 1), 5000);
-    return () => clearInterval(id);
-  }, [index, go]);
-
-  const slide = slides[index];
-
-  const imgVariants = {
-    enter: (d: number) => ({ x: d * 50, opacity: 0, scale: 1.04 }),
-    center: { x: 0, opacity: 1, scale: 1 },
-    exit: (d: number) => ({ x: d * -50, opacity: 0, scale: 0.98 }),
-  };
-
-  const textVariants = {
-    enter: (d: number) => ({ y: d > 0 ? 28 : -28, opacity: 0 }),
-    center: { y: 0, opacity: 1 },
-    exit: (d: number) => ({ y: d > 0 ? -18 : 18, opacity: 0 }),
-  };
-
-  const { ref: statsRef, visible: statsVisible } = useScrollReveal<HTMLDivElement>();
-
-  return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-[#0d2139]">
-      {/* Animated background */}
-      <AnimatePresence initial={false} custom={dir}>
-        <motion.div
-          key={index}
-          custom={dir}
-          variants={imgVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 0.75, ease: [0.25, 0.1, 0.25, 1] }}
-          className="absolute inset-0"
-        >
-          <div
-            className="absolute inset-0 bg-cover bg-center scale-105"
-            style={{ backgroundImage: `url('${slide.img}')` }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1a3a5c]/90 via-[#1a3a5c]/72 to-[#2d5986]/55" />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.04] pointer-events-none"
-        style={{
-          backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      {/* Slide content */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-24 w-full">
-        <AnimatePresence initial={false} custom={dir} mode="wait">
-          <motion.div
-            key={index}
-            custom={dir}
-            variants={textVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
-            className="max-w-2xl"
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 mb-8 border border-[#e8621a]/40 bg-[#e8621a]/15 backdrop-blur-sm">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e8621a] animate-pulse" />
-              <span className="text-xs font-semibold uppercase tracking-widest text-white/90">
-                {slide.tag}
-              </span>
-            </div>
-
-            <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-6">
-              {slide.heading1}
-              <span className="block">{slide.heading2}</span>
-              <em className="not-italic text-[#f07840]">{slide.accent}</em>
-            </h1>
-
-            <p className="text-white/75 text-lg font-light leading-relaxed mb-10 max-w-xl">
-              {slide.sub}
-            </p>
-
-            <div className="flex flex-wrap gap-3 mb-14">
-              <button
-                onClick={() => navigate("/anfrage")}
-                data-testid="button-hero-anfrage"
-                className="group px-8 py-3.5 bg-[#e8621a] hover:bg-[#f07840] text-white text-sm font-semibold uppercase tracking-wide transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#e8621a]/40 flex items-center gap-2"
-              >
-                Jetzt Anfrage stellen
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <button
-                onClick={() => navigate("/leistungen")}
-                data-testid="button-hero-leistungen"
-                className="px-8 py-3.5 border-2 border-white/50 text-white hover:bg-white/10 text-sm font-semibold uppercase tracking-wide transition-all duration-200 hover:-translate-y-1"
-              >
-                Unsere Leistungen
-              </button>
-            </div>
-
-            <div
-              ref={statsRef}
-              className="flex flex-wrap gap-8 pt-8 border-t border-white/15"
-            >
-              <StatItem target={2} suffix="" label="Standorte" trigger={statsVisible} />
-              <div className="text-center sm:text-left">
-                <strong className="block font-serif text-4xl text-white leading-none">Eigene</strong>
-                <span className="text-xs uppercase tracking-widest text-white/50 mt-1 block">Monteure</span>
-              </div>
-              <div className="text-center sm:text-left">
-                <strong className="block font-serif text-4xl text-white leading-none">24/7</strong>
-                <span className="text-xs uppercase tracking-widest text-white/50 mt-1 block">Notdienst</span>
-              </div>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* Arrow controls */}
-      <button
-        onClick={() => go(index - 1, -1)}
-        data-testid="button-hero-prev"
-        aria-label="Zurück"
-        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/10 border border-white/25 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-all hover:scale-110 hover:border-[#e8621a]/60"
-      >
-        <ChevronLeft className="h-6 w-6" />
-      </button>
-      <button
-        onClick={() => go(index + 1, 1)}
-        data-testid="button-hero-next"
-        aria-label="Weiter"
-        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 bg-white/10 border border-white/25 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-all hover:scale-110 hover:border-[#e8621a]/60"
-      >
-        <ChevronRight className="h-6 w-6" />
-      </button>
-
-      {/* Dot indicators */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => go(i, i > index ? 1 : -1)}
-            aria-label={`Slide ${i + 1}`}
-          >
-            <span
-              className={`block h-0.5 transition-all duration-400 ${
-                i === index ? "w-8 bg-[#e8621a]" : "w-4 bg-white/40 hover:bg-white/70"
-              }`}
-            />
-          </button>
-        ))}
-      </div>
-
-      {/* Counter */}
-      <div className="absolute top-24 right-6 z-20 text-white/35 text-sm font-mono tabular-nums hidden sm:block">
-        {String(index + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
-      </div>
-
-      {/* Progress bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/10 z-20">
-        <motion.div
-          key={index}
-          className="h-full bg-[#e8621a]"
-          initial={{ width: "0%" }}
-          animate={{ width: "100%" }}
-          transition={{ duration: 5, ease: "linear" }}
-        />
-      </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-white to-transparent pointer-events-none" />
-    </section>
-  );
-}
+const brands = [
+  { src: vaillantLogo, name: "Vaillant" },
+  { src: viessmannLogo, name: "Viessmann" },
+  { src: buderusLogo, name: "Buderus" },
+  { src: boschLogo, name: "Bosch" },
+  { src: stiebelEltronLogo, name: "Stiebel Eltron" },
+];
 
 export default function Home() {
   useSeo({
@@ -258,211 +51,343 @@ export default function Home() {
   });
   const [, setLocation] = useLocation();
   const navigate = (href: string) => {
+    if (href.startsWith("tel:")) {
+      window.location.href = href;
+      return;
+    }
     setLocation(href);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const { ref: introRef, visible: introVisible } = useScrollReveal<HTMLDivElement>();
-  const { ref: servicesRef, visible: servicesVisible } = useScrollReveal<HTMLDivElement>();
-  const { ref: ctaRef, visible: ctaVisible } = useScrollReveal<HTMLDivElement>();
-
   return (
-    <div className="pt-24">
-      <HeroCarousel />
+    <div className="bg-white">
+      {/* ── HERO: Vollbild-Video ───────────────────────────── */}
+      <section className="relative h-[100svh] min-h-[620px] flex items-end overflow-hidden bg-[#0e1f33]">
+        <BgVideo srcs={HERO_VIDEOS} poster={img("photo-1631889993959-41b4e9c6e3c5", 1600)} />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0e1f33] via-[#0e1f33]/55 to-[#0e1f33]/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0e1f33]/80 via-transparent to-transparent" />
 
-      {/* USP STRIP */}
-      <section className="bg-[#1a3a5c] py-10">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {usps.map(({ Icon, title, sub }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="flex items-start gap-4"
+        <div className="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 pb-20 lg:pb-28 w-full">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="font-serif text-base sm:text-lg lg:text-xl uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[#f07840] mb-4"
+          >
+            Herzogenrath · Aachen · Köln
+          </motion.p>
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-white text-[15vw] sm:text-7xl lg:text-[8.5rem] leading-[0.88] mb-8"
+          >
+            Wärme.<br />
+            Wasser.<br />
+            <span className="text-[#e8621a]">Aus einer Hand.</span>
+          </motion.h1>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.55 }}
+            className="flex flex-col sm:flex-row gap-3 sm:items-center"
+          >
+            <button
+              onClick={() => navigate("/anfrage")}
+              data-testid="button-hero-anfrage"
+              className="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#e8621a] hover:bg-[#f07840] text-white font-serif text-xl font-semibold uppercase tracking-wider transition-colors cursor-pointer"
             >
-              <motion.div
-                whileHover={{ scale: 1.1 }}
-                className="w-10 h-10 border border-[#e8621a]/40 bg-[#e8621a]/15 flex items-center justify-center flex-shrink-0"
-              >
-                <Icon className="h-5 w-5 text-[#e8621a]" />
-              </motion.div>
-              <div>
-                <strong className="block text-white text-sm font-semibold">{title}</strong>
-                <span className="text-white/40 text-xs">{sub}</span>
-              </div>
-            </motion.div>
+              Kostenlos anfragen
+              <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <a
+              href="tel:+4917630447514"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 border-2 border-white/60 hover:bg-white hover:text-[#0e1f33] text-white font-serif text-xl font-semibold uppercase tracking-wider transition-colors"
+            >
+              <Phone className="h-5 w-5" /> Notdienst 24/7
+            </a>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── FAKTEN-LEISTE ──────────────────────────────────── */}
+      <section className="bg-[#e8621a] text-white">
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/20">
+          {[
+            ["24/7", "Notdienst"],
+            ["2", "Standorte"],
+            ["Eigene", "Monteure"],
+            ["Festpreis", "Angebot"],
+          ].map(([big, small]) => (
+            <div key={small} className="py-7 px-4 lg:px-8 text-center lg:text-left">
+              <strong className="block font-serif text-4xl lg:text-5xl font-bold uppercase leading-none">{big}</strong>
+              <span className="text-xs uppercase tracking-[0.2em] text-white/80">{small}</span>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* INTRO */}
-      <section ref={introRef} className="py-24 px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={introVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
-            className="relative group hidden lg:block"
-          >
-            <div className="overflow-hidden">
-              <motion.img
-                src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=700&q=80"
-                alt="Monteur der AS Gebäudetechnik GmbH bei der Wartung einer Heizungsanlage in Herzogenrath"
-                className="w-full object-cover h-[480px] filter contrast-105 group-hover:scale-105 transition-transform duration-700"
-              />
+      {/* ── LEISTUNGEN: Bildkacheln statt Icons ────────────── */}
+      <section className="py-24 lg:py-32 px-5 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <motion.div {...reveal} className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+            <div>
+              <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">Leistungen</span>
+              <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Alles rund ums Haus</h2>
             </div>
-            <motion.div
-              whileHover={{ y: -4 }}
-              className="absolute -bottom-6 -right-6 bg-[#e8621a] text-white px-8 py-6 text-center shadow-xl"
-            >
-              <strong className="block font-serif text-4xl leading-none">24/7</strong>
-              <span className="text-xs uppercase tracking-wider opacity-80">Notdienst verfügbar</span>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={introVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#e8621a] mb-3 block">
-              Wer wir sind
-            </span>
-            <h2 className="font-serif text-4xl lg:text-5xl text-[#1a3a5c] leading-tight mb-5">
-              Ihr zuverlässiger Partner für Heizung & Sanitär
-            </h2>
-            <p className="text-[#4a5568] font-light text-lg leading-relaxed mb-6">
-              Mit Standorten in Herzogenrath und Köln sind wir Ihr Partner für Heizung, Sanitär und
-              Gebäudetechnik – alles aus einer Hand, mit eigenen Monteuren statt Subunternehmern und
-              persönlicher Betreuung statt Callcenter.
-            </p>
-            <ul className="space-y-3 mb-8">
-              {[
-                "Alles aus einer Hand – von der Planung bis zur Wartung",
-                "Eigene Monteure, keine Subunternehmer",
-                "Schnelle Reaktionszeiten & persönliche Betreuung",
-                "Moderne, energieeffiziente Lösungen",
-                "Kostenlose Erstberatung & unverbindliches Angebot",
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[#4a5568] text-base">
-                  <ChevronRight className="h-4 w-4 text-[#e8621a] flex-shrink-0 mt-1" />
-                  {item}
-                </li>
-              ))}
-            </ul>
             <button
-              onClick={() => navigate("/ueber")}
-              data-testid="button-intro-mehr"
-              className="group inline-flex items-center gap-2 px-7 py-3 border-2 border-[#1a3a5c] text-[#1a3a5c] text-sm font-semibold uppercase tracking-wide hover:bg-[#1a3a5c] hover:text-white transition-all duration-200 hover:-translate-y-0.5"
+              onClick={() => navigate("/leistungen")}
+              className="group inline-flex items-center gap-2 text-[#0e1f33] font-serif text-xl font-semibold uppercase tracking-wider hover:text-[#e8621a] transition-colors cursor-pointer self-start lg:self-auto"
             >
-              Mehr über uns
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+              Alle Leistungen <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </button>
           </motion.div>
-        </div>
-      </section>
 
-      {/* SERVICES */}
-      <section ref={servicesRef} className="bg-[#f5f6f8] py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={servicesVisible ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
-            className="text-center max-w-xl mx-auto mb-14"
-          >
-            <span className="text-[11px] font-bold uppercase tracking-widest text-[#e8621a] mb-3 block">
-              Was wir bieten
-            </span>
-            <h2 className="font-serif text-4xl text-[#1a3a5c] mb-4">Unsere Leistungen</h2>
-            <p className="text-[#4a5568] font-light text-lg">
-              Kompetente Beratung und zuverlässige Ausführung – von der Wartung bis zur Neuanlage.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {services.map(({ Icon, title, desc, cta, page }, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {services.map((s, i) => (
               <motion.button
-                key={title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={servicesVisible ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.08, duration: 0.55 }}
-                whileHover={{ y: -6, boxShadow: "0 20px 50px rgba(0,0,0,0.1)" }}
-                onClick={() => navigate(page)}
-                data-testid={`card-service-${title.toLowerCase().replace(/\s|&/g, "-").replace(/-+/g, "-")}`}
-                className="group bg-white p-8 text-left relative overflow-hidden transition-shadow cursor-pointer"
+                key={s.title}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: (i % 3) * 0.08 }}
+                onClick={() => navigate(s.href)}
+                data-testid={`card-service-${s.title.toLowerCase().replace(/[^a-zäöü0-9]+/g, "-")}`}
+                className={`group relative h-[340px] lg:h-[380px] overflow-hidden text-left cursor-pointer ${
+                  s.wide ? "lg:col-span-2" : ""
+                }`}
               >
-                <span className="absolute top-0 left-0 right-0 h-1 bg-[#e2e6ea] group-hover:bg-[#e8621a] transition-colors duration-300" />
-                <div className="mb-5">
-                  <Icon className="h-9 w-9 text-[#e8621a]" />
+                <img
+                  src={img(s.photo, s.wide ? 1400 : 800)}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  className={`absolute inset-0 transition-opacity duration-300 ${
+                    s.urgent
+                      ? "bg-gradient-to-t from-[#b8470d] via-[#e8621a]/60 to-transparent"
+                      : "bg-gradient-to-t from-[#0e1f33] via-[#0e1f33]/40 to-transparent"
+                  }`}
+                />
+                <div className="absolute inset-x-0 bottom-0 p-7">
+                  <h3 className="text-white text-4xl lg:text-5xl mb-2">{s.title}</h3>
+                  <p className="text-white/85 text-base max-w-sm">{s.text}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-white font-serif text-lg font-semibold uppercase tracking-wider">
+                    {s.urgent ? "Jetzt anrufen" : "Mehr erfahren"}
+                    <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </span>
                 </div>
-                <h3 className="font-serif text-xl text-[#1a3a5c] mb-3">{title}</h3>
-                <p className="text-[#4a5568] text-sm leading-relaxed mb-6">{desc}</p>
-                <span className="inline-flex items-center gap-2 text-[#e8621a] text-xs font-bold uppercase tracking-wide group-hover:gap-3 transition-all">
-                  {cta} <ArrowRight className="h-3.5 w-3.5" />
-                </span>
+                <span className="absolute top-0 left-0 h-1 w-0 bg-[#e8621a] group-hover:w-full transition-all duration-500" />
               </motion.button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section ref={ctaRef} className="bg-gradient-to-br from-[#1a3a5c] to-[#2d5986] py-20 px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={ctaVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="max-w-2xl mx-auto"
-        >
-          <span className="text-[11px] font-bold uppercase tracking-widest text-white/50 mb-4 block">
-            Kostenlos & unverbindlich
-          </span>
-          <h2 className="font-serif text-4xl text-white mb-4">Bereit für Ihre Anfrage?</h2>
-          <p className="text-white/60 font-light text-lg mb-8">
-            Wir melden uns innerhalb von 24 Stunden bei Ihnen – persönlich und kompetent.
-          </p>
-          <div className="flex flex-wrap gap-3 justify-center">
+      {/* ── WÄRMEPUMPE: Split ──────────────────────────────── */}
+      <section className="bg-[#0e1f33] text-white overflow-hidden">
+        <div className="grid lg:grid-cols-2">
+          <motion.div
+            initial={{ opacity: 0, scale: 1.05 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.9 }}
+            className="relative min-h-[360px] lg:min-h-[640px]"
+          >
+            <img
+              src={img("photo-1776860150305-108ed577d7d4", 1400)}
+              alt="Moderne Luft-Wasser-Wärmepumpe vor einem Einfamilienhaus"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          </motion.div>
+          <motion.div {...reveal} className="px-5 lg:px-20 py-20 lg:py-28 flex flex-col justify-center">
+            <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#f07840]">Zukunft heizen</span>
+            <h2 className="text-5xl lg:text-7xl mt-2 mb-6">Wärmepumpe statt Gaskessel</h2>
+            <p className="text-white/75 text-lg leading-relaxed mb-8 max-w-lg">
+              Wir prüfen, ob Ihr Haus bereit ist, planen die passende Anlage und kümmern uns um
+              Einbau, Inbetriebnahme und die Beratung zur Förderung.
+            </p>
+            <ul className="space-y-3 mb-10">
+              {["Kostenlose Erstberatung", "Beratung zu Fördermöglichkeiten", "Markengeräte von Vaillant, Viessmann & Co."].map((t) => (
+                <li key={t} className="flex items-center gap-3 text-white/90">
+                  <span className="w-6 h-6 flex items-center justify-center bg-[#e8621a] shrink-0">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <button
+              onClick={() => navigate("/waermepumpen")}
+              className="group self-start inline-flex items-center gap-3 px-8 py-4 bg-[#e8621a] hover:bg-[#f07840] font-serif text-xl font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Mehr zur Wärmepumpe <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── IHR NEUES BAD: Video-Band ──────────────────────── */}
+      <section className="relative min-h-[80vh] flex items-center overflow-hidden bg-black">
+        <BgVideo srcs={[VIDEO_BAD]} poster={img("photo-1631889993959-41b4e9c6e3c5", 1600)} />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+        <motion.div {...reveal} className="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 py-24 w-full">
+          <div className="max-w-xl">
+            <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#f07840]">Badsanierung</span>
+            <h2 className="text-white text-6xl lg:text-8xl mt-2 mb-6">Ihr neues Bad</h2>
+            <p className="text-white/80 text-lg leading-relaxed mb-8">
+              Bodengleiche Dusche, barrierefrei oder komplett neu – wir planen mit Ihnen und
+              setzen alles um: Sanitär, Heizung, Fliesen-Koordination. Ein Ansprechpartner,
+              ein Termin für die Übergabe.
+            </p>
             <button
               onClick={() => navigate("/anfrage")}
-              data-testid="button-cta-anfrage"
-              className="group px-8 py-3.5 bg-[#e8621a] hover:bg-[#f07840] text-white text-sm font-semibold uppercase tracking-wide transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#e8621a]/40 flex items-center gap-2"
+              className="group inline-flex items-center gap-3 px-8 py-4 bg-white hover:bg-[#e8621a] hover:text-white text-[#0e1f33] font-serif text-xl font-semibold uppercase tracking-wider transition-colors cursor-pointer"
             >
-              Anfrage stellen <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button
-              onClick={() => navigate("/kontakt")}
-              data-testid="button-cta-kontakt"
-              className="px-8 py-3.5 bg-white text-[#1a3a5c] hover:bg-[#e8f0f9] text-sm font-semibold uppercase tracking-wide transition-all duration-200 hover:-translate-y-1"
-            >
-              Kontakt aufnehmen
+              Bad planen lassen <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
             </button>
           </div>
         </motion.div>
       </section>
 
-      {/* CONTACT BAR */}
-      <section className="bg-[#e8621a] py-8 px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row flex-wrap gap-6 items-start sm:items-center justify-between">
-          {[
-            { Icon: Phone, label: "+49 176 3044 75 14", sub: "Mo–Fr 07:30–17:00 Uhr" },
-            { Icon: Mail, label: null, sub: "Antwort innerhalb 24h" },
-            { Icon: MapPin, label: "Herzogenrath · Köln", sub: "Servicegebiet: Aachen, Düren, Heinsberg, Köln" },
-          ].map(({ Icon, label, sub }, i) => (
-            <div key={i} className="flex items-center gap-4 text-white">
-              <Icon className="h-6 w-6 opacity-75 flex-shrink-0" />
-              <div>
-                {label ? (
-                  <strong className="block text-sm font-bold">{label}</strong>
-                ) : (
-                  <ObfuscatedEmail user="anfrage" domain="as-versorgung.de" className="block text-sm font-bold" />
-                )}
-                <span className="text-xs opacity-70">{sub}</span>
-              </div>
+      {/* ── ABLAUF ─────────────────────────────────────────── */}
+      <section className="py-24 lg:py-32 px-5 lg:px-8 bg-[#f4f5f7]">
+        <div className="max-w-7xl mx-auto">
+          <motion.div {...reveal} className="mb-14">
+            <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">So läuft's</span>
+            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">In 4 Schritten fertig</h2>
+          </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0e1f33]/10">
+            {steps.map((s, i) => (
+              <motion.div
+                key={s.n}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: i * 0.1 }}
+                className="bg-[#f4f5f7] p-8 lg:p-10"
+              >
+                <span className="block font-serif text-7xl font-bold text-[#e8621a] leading-none mb-6">{s.n}</span>
+                <h3 className="text-[#0e1f33] text-3xl mb-3">{s.title}</h3>
+                <p className="text-[#4a5568] leading-relaxed">{s.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── REFERENZEN (erscheint erst, wenn echte Fotos in PROJEKTE stehen) ── */}
+      {PROJEKTE.length > 0 && (
+      <section className="py-24 lg:py-32 px-5 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <motion.div {...reveal} className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
+            <div>
+              <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">Projekte</span>
+              <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Aus unserer Arbeit</h2>
             </div>
+          </motion.div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {PROJEKTE.slice(0, 4).map(({ src, what, where }, i) => (
+              <motion.figure
+                key={src}
+                {...reveal}
+                transition={{ ...reveal.transition, delay: i * 0.08 }}
+                className={`group relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : ""}`}
+              >
+                <img
+                  src={src}
+                  alt={`${what} in ${where}`}
+                  loading="lazy"
+                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+                    i === 0 ? "h-[300px] lg:h-full" : "h-[220px] lg:h-[260px]"
+                  }`}
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent text-white">
+                  <strong className="block font-serif text-2xl uppercase">{what}</strong>
+                  <span className="text-sm text-white/75">{where}</span>
+                </figcaption>
+              </motion.figure>
+            ))}
+            <motion.div
+              {...reveal}
+              className="col-span-2 lg:col-span-1 flex flex-col justify-center p-7 bg-[#0e1f33] text-white"
+            >
+              <h3 className="text-3xl mb-3">Ihr Projekt als Nächstes?</h3>
+              <p className="text-white/70 mb-6">Schicken Sie uns ein paar Fotos – wir melden uns mit einer ersten Einschätzung.</p>
+              <button
+                onClick={() => navigate("/anfrage")}
+                className="group self-start inline-flex items-center gap-2 text-[#f07840] font-serif text-xl font-semibold uppercase tracking-wider cursor-pointer"
+              >
+                Anfrage starten <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+      )}
+
+      {/* ── MARKEN ─────────────────────────────────────────── */}
+      <section className="border-y border-[#e2e6ea] py-12 px-5 lg:px-8">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center lg:justify-between gap-x-12 gap-y-8">
+          <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#718096] w-full lg:w-auto text-center">
+            Wir arbeiten mit
+          </span>
+          {brands.map((b) => (
+            <img
+              key={b.name}
+              src={b.src}
+              alt={b.name}
+              className="h-7 lg:h-8 w-auto grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition"
+            />
           ))}
+        </div>
+      </section>
+
+      {/* ── KONTAKT-CTA ────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-[#0e1f33] text-white">
+        <img
+          src={img("photo-1667491295131-c6ccecd35f65", 1600)}
+          alt=""
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
+          <motion.div {...reveal}>
+            <h2 className="text-6xl lg:text-8xl">Sprechen wir<br /><span className="text-[#e8621a]">drüber.</span></h2>
+            <p className="text-white/70 text-lg mt-6 max-w-md">
+              Kostenlose Erstberatung, Antwort innerhalb von 24 Stunden.
+            </p>
+          </motion.div>
+          <motion.div {...reveal} className="flex flex-col gap-4">
+            <a
+              href="tel:+4917630447514"
+              className="flex items-center gap-5 p-6 bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+            >
+              <Phone className="h-7 w-7 text-[#e8621a] shrink-0" />
+              <span>
+                <strong className="block font-serif text-3xl uppercase">0176 3044 75 14</strong>
+                <span className="text-sm text-white/60">Mo–Fr 07:30–17:00 · Notdienst rund um die Uhr</span>
+              </span>
+            </a>
+            <div className="flex items-center gap-5 p-6 bg-white/5 border border-white/10">
+              <Mail className="h-7 w-7 text-[#e8621a] shrink-0" />
+              <span>
+                <ObfuscatedEmail user="anfrage" domain="as-versorgung.de" className="block font-serif text-2xl uppercase" />
+                <span className="text-sm text-white/60">Antwort innerhalb 24 h</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-5 p-6 bg-white/5 border border-white/10">
+              <MapPin className="h-7 w-7 text-[#e8621a] shrink-0" />
+              <span>
+                <strong className="block font-serif text-2xl uppercase">Herzogenrath · Köln</strong>
+                <span className="text-sm text-white/60">Aachen, Düren, Heinsberg, Köln und Umgebung</span>
+              </span>
+            </div>
+            <button
+              onClick={() => navigate("/anfrage")}
+              className="group mt-2 inline-flex items-center justify-center gap-3 px-8 py-5 bg-[#e8621a] hover:bg-[#f07840] font-serif text-2xl font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Anfrage stellen <ArrowRight className="h-6 w-6 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </motion.div>
         </div>
       </section>
     </div>

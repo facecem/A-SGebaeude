@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import { Flame, Droplets, Thermometer, Leaf, Wind, AlertTriangle, ArrowRight, Snowflake } from "lucide-react";
+
+import { CtaBand, PageHero, img } from "@/components/site";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useSeo } from "@/hooks/useSeo";
 
@@ -8,6 +10,7 @@ const services = [
   {
     Icon: Flame,
     id: "heizung",
+    photo: "photo-1764677367365-d56787922d83",
     title: "Heizungsanlagen",
     category: "Heizung",
     desc1: "Wir installieren, warten und reparieren alle gängigen Heizungssysteme. Ob veraltete Gasheizung, moderne Wärmepumpe oder Solarthermie – wir finden die passende Lösung für Ihr Gebäude.",
@@ -17,6 +20,7 @@ const services = [
   {
     Icon: Snowflake,
     id: "waermepumpe",
+    photo: "photo-1700124113583-81aa99ea2aa2",
     title: "Wärmepumpen",
     category: "Wärmepumpe",
     desc1: "Wärmepumpen sind eine zukunftssichere und energieeffiziente Alternative zu fossilen Heizsystemen. Wir beraten, planen und installieren Ihre Wärmepumpe – von der ersten Einschätzung bis zur Inbetriebnahme.",
@@ -26,6 +30,7 @@ const services = [
   {
     Icon: Droplets,
     id: "sanitaer",
+    photo: "photo-1631889993959-41b4e9c6e3c5",
     title: "Sanitär & Rohrleitungen",
     category: "Sanitär",
     desc1: "Komplette Badezimmerinstallationen, Rohrerneuerung, Leckortung und Druckprüfung. Wir arbeiten sauber, schnell und hinterlassen keine Baustellen.",
@@ -35,6 +40,7 @@ const services = [
   {
     Icon: Thermometer,
     id: "wartung",
+    photo: "photo-1518276779712-dfdcb9daa7a1",
     title: "Heizungswartung & Wartungsverträge",
     category: "Wartung",
     desc1: "Regelmäßige Wartung verlängert die Lebensdauer Ihrer Anlage, sichert den effizienten Betrieb und senkt langfristig Ihre Energiekosten. Mit einem Wartungsvertrag sind Sie bestens abgesichert.",
@@ -44,15 +50,17 @@ const services = [
   {
     Icon: Leaf,
     id: "energie",
+    photo: "photo-1667491295131-c6ccecd35f65",
     title: "Energieeffizienz",
     category: "Energie",
     desc1: "Durch gezielte Optimierung Ihrer Anlage lassen sich erhebliche Einsparungen erzielen. Hydraulischer Abgleich, Pumpentausch und moderne Thermostate reduzieren Ihren Verbrauch spürbar.",
     desc2: "",
-    tags: ["Hydraulischer Abgleich", "Pumpentausch", "Thermostat", "EnEV"],
+    tags: ["Hydraulischer Abgleich", "Pumpentausch", "Thermostat", "GEG"],
   },
   {
     Icon: Wind,
     id: "lueftung",
+    photo: "photo-1615309662243-70f6df917b59",
     title: "Lüftung & Klima",
     category: "Lüftung",
     desc1: "Kontrollierte Wohnraumlüftung mit Wärmerückgewinnung sorgt für frische Luft bei minimalem Energieverlust. Wir planen, installieren und warten Ihre Lüftungsanlage.",
@@ -62,6 +70,7 @@ const services = [
   {
     Icon: AlertTriangle,
     id: "notdienst",
+    photo: "photo-1558618666-fcd25c85cd64",
     title: "Notdienst 24/7",
     category: "Notdienst",
     desc1: "Heizungsausfall mitten im Winter oder Rohrbruch am Wochenende? Unser Notdienst ist rund um die Uhr für Sie erreichbar. Wir reagieren schnell und lösen das Problem.",
@@ -80,15 +89,23 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
       initial={{ opacity: 0, y: 40 }}
       animate={visible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: 0.1 }}
-      className="border-b border-[#e8f0f9] last:border-none py-14"
+      id={service.id}
+      className="py-10 lg:py-14 scroll-mt-24"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-10 items-start">
-        <div className="bg-[#f5f6f8] p-10 flex flex-col items-center text-center">
-          <service.Icon className="h-12 w-12 text-[#e8621a] mb-4" />
-          <span className="font-serif text-lg text-[#1a3a5c]">{service.category}</span>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+        <div className={`relative h-[280px] lg:h-[420px] overflow-hidden ${index % 2 ? "lg:order-2" : ""}`}>
+          <img
+            src={img(service.photo)}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <span className="absolute top-0 left-0 flex items-center gap-2 bg-[#e8621a] text-white px-4 py-2 font-serif text-lg font-semibold uppercase tracking-wider">
+            <service.Icon className="h-4 w-4" /> {service.category}
+          </span>
         </div>
         <div>
-          <h2 className="font-serif text-2xl md:text-3xl text-[#1a3a5c] mb-4">{service.title}</h2>
+          <h2 className="text-4xl md:text-5xl text-[#0e1f33] mb-5">{service.title}</h2>
           <p className="text-[#4a5568] font-light leading-relaxed mb-3">{service.desc1}</p>
           {service.desc2 && (
             <p className="text-[#4a5568] font-light leading-relaxed mb-4">{service.desc2}</p>
@@ -124,56 +141,27 @@ export default function Leistungen() {
     description: "Heizungsanlagen, Sanitär, Wärmepumpen, Wartung und 24/7-Notdienst – alles aus einer Hand. Eigene Monteure in Herzogenrath, Aachen, Köln und Umgebung.",
     path: "/leistungen",
   });
-  const [, setLocation] = useLocation();
-  const navigate = (href: string) => {
-    setLocation(href);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
-    <div className="pt-24">
-      {/* PAGE HEADER */}
-      <div className="relative overflow-hidden py-20 px-6 text-center">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80')" }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#1a3a5c]/92 to-[#2d5986]/85" />
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative z-10"
-        >
-          <span className="text-[11px] font-bold uppercase tracking-widest text-white/60 mb-4 block">
-            Was wir anbieten
-          </span>
-          <h1 className="font-serif text-5xl text-white mb-4">Unsere Leistungen</h1>
-          <p className="text-white/70 font-light text-lg max-w-xl mx-auto">
-            Von der einfachen Wartung bis zur kompletten Neuanlage – verlässlich, sauber, zum Festpreis.
-          </p>
-        </motion.div>
-      </div>
+    <div>
+      <PageHero
+        eyebrow="Was wir anbieten"
+        title="Unsere Leistungen"
+        text="Von der einfachen Wartung bis zur kompletten Neuanlage – verlässlich, sauber, zum Festpreis."
+        photo="photo-1558618666-fcd25c85cd64"
+      />
 
       {/* SERVICES */}
-      <div className="max-w-5xl mx-auto px-6 py-6">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 py-10">
         {services.map((service, i) => (
           <ServiceSection key={service.id} service={service} index={i} />
         ))}
       </div>
 
-      {/* CTA */}
-      <div className="bg-gradient-to-br from-[#1a3a5c] to-[#2d5986] py-16 px-6 text-center">
-        <h2 className="font-serif text-3xl text-white mb-4">Interesse? Wir beraten Sie gern.</h2>
-        <p className="text-white/60 mb-8">Kostenlos, persönlich und unverbindlich.</p>
-        <button
-          onClick={() => navigate("/anfrage")}
-          data-testid="button-leistungen-cta"
-          className="group inline-flex items-center gap-2 px-8 py-3.5 bg-[#e8621a] hover:bg-[#f07840] text-white text-sm font-semibold uppercase tracking-wide transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-[#e8621a]/40"
-        >
-          Anfrage stellen <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-        </button>
-      </div>
+      <CtaBand
+        title={<>Interesse?<br /><span className="text-[#e8621a]">Wir beraten Sie gern.</span></>}
+        text="Kostenlos, persönlich und unverbindlich."
+      />
     </div>
   );
 }
