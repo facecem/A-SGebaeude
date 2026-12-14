@@ -123,7 +123,7 @@ export default function Kontakt() {
           {/* FORM */}
           <motion.div {...reveal}>
             <Eyebrow>Nachricht</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-6xl mt-2 mb-8">Schreiben Sie uns</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2 mb-8">Schreiben Sie uns</h2>
 
             {submitted ? (
               <div className="bg-[#f4f5f7] p-10 text-center">
@@ -207,7 +207,7 @@ export default function Kontakt() {
           <motion.div {...reveal} className="space-y-8">
             <div>
               <Eyebrow>Standorte</Eyebrow>
-              <h2 className="text-[#0e1f33] text-5xl lg:text-6xl mt-2">So finden Sie uns</h2>
+              <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">So finden Sie uns</h2>
             </div>
             {sites.map((s) => (
               <div key={s.name}>

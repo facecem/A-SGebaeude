@@ -85,7 +85,7 @@ export default function Waermepumpen() {
           </motion.div>
           <motion.div {...reveal}>
             <Eyebrow>Die Heizung der Zukunft</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2 mb-6">Neubau oder Bestand</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2 mb-6">Neubau oder Bestand</h2>
             <p className="text-[#4a5568] text-lg leading-relaxed mb-8">
               Wärmepumpen sind eine effiziente und zukunftssichere Alternative zu Gas- und
               Ölheizungen. Wir beraten Sie persönlich, prüfen die Gegebenheiten vor Ort und
@@ -111,7 +111,7 @@ export default function Waermepumpen() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="mb-12">
             <Eyebrow>Ihre Vorteile</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Warum Wärmepumpe?</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">Warum Wärmepumpe?</h2>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-5">
             {benefits.map((b, i) => (
@@ -139,7 +139,7 @@ export default function Waermepumpen() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="mb-12">
             <Eyebrow>Welcher Typ passt?</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Wärmepumpen-Arten</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">Wärmepumpen-Arten</h2>
           </motion.div>
           <div className="grid md:grid-cols-2 gap-5">
             {types.map((t, i) => (
@@ -171,7 +171,7 @@ export default function Waermepumpen() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="mb-14">
             <Eyebrow light>So läuft's</Eyebrow>
-            <h2 className="text-5xl lg:text-7xl mt-2">Ihr Weg zur Wärmepumpe</h2>
+            <h2 className="text-4xl lg:text-5xl mt-2">Ihr Weg zur Wärmepumpe</h2>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10">
             {steps.map((s, i) => (
@@ -181,7 +181,7 @@ export default function Waermepumpen() {
                 transition={{ ...reveal.transition, delay: i * 0.1 }}
                 className="bg-[#0e1f33] p-8 lg:p-10"
               >
-                <span className="block font-serif text-7xl font-bold text-[#e8621a] leading-none mb-6">{s.n}</span>
+                <span className="block font-serif text-6xl font-bold text-[#e8621a] leading-none mb-6">{s.n}</span>
                 <h3 className="text-3xl mb-3">{s.title}</h3>
                 <p className="text-white/70 leading-relaxed">{s.text}</p>
               </motion.div>
@@ -195,7 +195,7 @@ export default function Waermepumpen() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="text-center mb-10">
             <Eyebrow>Markenqualität</Eyebrow>
-            <h2 className="text-[#0e1f33] text-4xl lg:text-5xl mt-2">Wir setzen auf bekannte Hersteller</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">Wir setzen auf bekannte Hersteller</h2>
           </motion.div>
           <div className="flex flex-wrap justify-center items-center gap-x-14 gap-y-8">
             {brands.map(({ name, logo }) => (

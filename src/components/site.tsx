@@ -139,7 +139,7 @@ export function PageHero({
         className="relative z-10 max-w-7xl mx-auto"
       >
         <Eyebrow light>{eyebrow}</Eyebrow>
-        <h1 className={`text-white mt-3 ${small ? "text-5xl lg:text-7xl" : "text-6xl lg:text-8xl"} ${text ? "mb-5" : ""}`}>
+        <h1 className={`text-white mt-3 ${small ? "text-4xl lg:text-5xl" : "text-5xl lg:text-6xl"} ${text ? "mb-5" : ""}`}>
           {title}
         </h1>
         {text && <p className="text-white/75 text-lg max-w-xl leading-relaxed">{text}</p>}
@@ -174,7 +174,7 @@ export function CtaBand({ title, text, button = "Anfrage stellen", href = "/anfr
       <img src={img(photo, 1600)} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-20" />
       <motion.div {...reveal} className="relative max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
         <div>
-          <h2 className="text-5xl lg:text-7xl">{title}</h2>
+          <h2 className="text-4xl lg:text-5xl">{title}</h2>
           {text && <p className="text-white/70 text-lg mt-4 max-w-md">{text}</p>}
         </div>
         <PrimaryButton onClick={() => nav(href)} className="self-start lg:self-auto">{button}</PrimaryButton>

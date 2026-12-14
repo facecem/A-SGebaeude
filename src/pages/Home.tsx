@@ -80,7 +80,7 @@ export default function Home() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-white text-[15vw] sm:text-7xl lg:text-[8.5rem] leading-[0.88] mb-8"
+            className="text-white text-[12vw] sm:text-6xl lg:text-[5.5rem] leading-[0.9] mb-8"
           >
             Wärme.<br />
             Wasser.<br />
@@ -133,7 +133,7 @@ export default function Home() {
           <motion.div {...reveal} className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
             <div>
               <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">Leistungen</span>
-              <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Alles rund ums Haus</h2>
+              <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">Alles rund ums Haus</h2>
             </div>
             <button
               onClick={() => navigate("/leistungen")}
@@ -169,7 +169,7 @@ export default function Home() {
                   }`}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-7">
-                  <h3 className="text-white text-4xl lg:text-5xl mb-2">{s.title}</h3>
+                  <h3 className="text-white text-3xl lg:text-4xl mb-2">{s.title}</h3>
                   <p className="text-white/85 text-base max-w-sm">{s.text}</p>
                   <span className="mt-4 inline-flex items-center gap-2 text-white font-serif text-lg font-semibold uppercase tracking-wider">
                     {s.urgent ? "Jetzt anrufen" : "Mehr erfahren"}
@@ -202,7 +202,7 @@ export default function Home() {
           </motion.div>
           <motion.div {...reveal} className="px-5 lg:px-20 py-20 lg:py-28 flex flex-col justify-center">
             <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#f07840]">Zukunft heizen</span>
-            <h2 className="text-5xl lg:text-7xl mt-2 mb-6">Wärmepumpe statt Gaskessel</h2>
+            <h2 className="text-4xl lg:text-5xl mt-2 mb-6">Wärmepumpe statt Gaskessel</h2>
             <p className="text-white/75 text-lg leading-relaxed mb-8 max-w-lg">
               Wir prüfen, ob Ihr Haus bereit ist, planen die passende Anlage und kümmern uns um
               Einbau, Inbetriebnahme und die Beratung zur Förderung.
@@ -234,7 +234,7 @@ export default function Home() {
         <motion.div {...reveal} className="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 py-24 w-full">
           <div className="max-w-xl">
             <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#f07840]">Badsanierung</span>
-            <h2 className="text-white text-6xl lg:text-8xl mt-2 mb-6">Ihr neues Bad</h2>
+            <h2 className="text-white text-5xl lg:text-6xl mt-2 mb-6">Ihr neues Bad</h2>
             <p className="text-white/80 text-lg leading-relaxed mb-8">
               Bodengleiche Dusche, barrierefrei oder komplett neu – wir planen mit Ihnen und
               setzen alles um: Sanitär, Heizung, Fliesen-Koordination. Ein Ansprechpartner,
@@ -255,7 +255,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="mb-14">
             <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">So läuft's</span>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">In 4 Schritten fertig</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">In 4 Schritten fertig</h2>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0e1f33]/10">
             {steps.map((s, i) => (
@@ -265,7 +265,7 @@ export default function Home() {
                 transition={{ ...reveal.transition, delay: i * 0.1 }}
                 className="bg-[#f4f5f7] p-8 lg:p-10"
               >
-                <span className="block font-serif text-7xl font-bold text-[#e8621a] leading-none mb-6">{s.n}</span>
+                <span className="block font-serif text-6xl font-bold text-[#e8621a] leading-none mb-6">{s.n}</span>
                 <h3 className="text-[#0e1f33] text-3xl mb-3">{s.title}</h3>
                 <p className="text-[#4a5568] leading-relaxed">{s.text}</p>
               </motion.div>
@@ -281,7 +281,7 @@ export default function Home() {
           <motion.div {...reveal} className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-12">
             <div>
               <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">Projekte</span>
-              <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Aus unserer Arbeit</h2>
+              <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">Aus unserer Arbeit</h2>
             </div>
           </motion.div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -351,7 +351,7 @@ export default function Home() {
         />
         <div className="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
           <motion.div {...reveal}>
-            <h2 className="text-6xl lg:text-8xl">Sprechen wir<br /><span className="text-[#e8621a]">drüber.</span></h2>
+            <h2 className="text-5xl lg:text-6xl">Sprechen wir<br /><span className="text-[#e8621a]">drüber.</span></h2>
             <p className="text-white/70 text-lg mt-6 max-w-md">
               Kostenlose Erstberatung, Antwort innerhalb von 24 Stunden.
             </p>

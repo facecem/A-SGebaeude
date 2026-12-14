@@ -105,7 +105,7 @@ function ServiceSection({ service, index }: { service: typeof services[0]; index
           </span>
         </div>
         <div>
-          <h2 className="text-4xl md:text-5xl text-[#0e1f33] mb-5">{service.title}</h2>
+          <h2 className="text-3xl md:text-4xl text-[#0e1f33] mb-5">{service.title}</h2>
           <p className="text-[#4a5568] font-light leading-relaxed mb-3">{service.desc1}</p>
           {service.desc2 && (
             <p className="text-[#4a5568] font-light leading-relaxed mb-4">{service.desc2}</p>

@@ -29,7 +29,7 @@ function Portrait({ name, photo, className = "" }: { name: string; photo?: strin
   ) : (
     <div className={`relative overflow-hidden bg-[#0e1f33] flex items-center justify-center ${className}`}>
       <div className="absolute inset-0 opacity-[0.07] bg-[repeating-linear-gradient(135deg,#fff_0_2px,transparent_2px_14px)]" />
-      <span className="relative font-serif text-8xl lg:text-9xl font-bold text-[#e8621a]">{initials(name)}</span>
+      <span className="relative font-serif text-7xl lg:text-8xl font-bold text-[#e8621a]">{initials(name)}</span>
     </div>
   );
 }
@@ -71,7 +71,7 @@ export default function Ueber() {
 
           <motion.div {...reveal} className="pt-6 lg:pt-0">
             <Eyebrow>Unsere Geschichte</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2 mb-6">Jung. Regional. Verlässlich.</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2 mb-6">Jung. Regional. Verlässlich.</h2>
             <p className="text-[#4a5568] text-lg leading-relaxed mb-4">
               Die AS Gebäudetechnik GmbH wurde 2024 gegründet und ist beim Amtsgericht Aachen
               im Handelsregister eingetragen. Mit Standorten in Herzogenrath und Köln sind wir
@@ -101,7 +101,7 @@ export default function Ueber() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="mb-14">
             <Eyebrow>Was uns antreibt</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">Unsere Werte</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">Unsere Werte</h2>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#0e1f33]/10">
             {values.map((v, i) => (
@@ -112,7 +112,7 @@ export default function Ueber() {
                 className="bg-[#f4f5f7] p-8 lg:p-10"
                 data-testid={`card-value-${v.title.toLowerCase()}`}
               >
-                <span className="block font-serif text-7xl font-bold text-[#e8621a] leading-none mb-6">{v.n}</span>
+                <span className="block font-serif text-6xl font-bold text-[#e8621a] leading-none mb-6">{v.n}</span>
                 <h3 className="text-[#0e1f33] text-3xl mb-3">{v.title}</h3>
                 <p className="text-[#4a5568] leading-relaxed">{v.desc}</p>
               </motion.div>
@@ -132,7 +132,7 @@ export default function Ueber() {
         <div className="relative max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.2fr] gap-12 items-center">
           <motion.div {...reveal}>
             <Eyebrow light>Einsatzgebiet</Eyebrow>
-            <h2 className="text-5xl lg:text-7xl mt-2 mb-6">Bei Ihnen in der Nähe</h2>
+            <h2 className="text-4xl lg:text-5xl mt-2 mb-6">Bei Ihnen in der Nähe</h2>
             <div className="space-y-4 text-white/80">
               <p className="flex gap-3"><MapPin className="h-5 w-5 text-[#e8621a] shrink-0 mt-0.5" /> Eurode-Park 1-4, 52134 Herzogenrath</p>
               <p className="flex gap-3"><MapPin className="h-5 w-5 text-[#e8621a] shrink-0 mt-0.5" /> Im Mediapark 8, 50670 Köln</p>
@@ -156,14 +156,14 @@ export default function Ueber() {
         <div className="max-w-7xl mx-auto">
           <motion.div {...reveal} className="mb-12">
             <Eyebrow>Ihr Ansprechpartner</Eyebrow>
-            <h2 className="text-[#0e1f33] text-5xl lg:text-7xl mt-2">{team.length > 1 ? "Das Team" : "Persönlich für Sie da"}</h2>
+            <h2 className="text-[#0e1f33] text-3xl lg:text-4xl mt-2">{team.length > 1 ? "Das Team" : "Persönlich für Sie da"}</h2>
           </motion.div>
 
           <motion.div {...reveal} className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] bg-[#f4f5f7]" data-testid="card-team-lead">
             <Portrait name={team[0].name} photo={team[0].photo} className="w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[280px]" />
             <div className="p-8 lg:p-14 flex flex-col justify-center">
               <span className="font-serif text-lg uppercase tracking-[0.3em] text-[#e8621a]">{team[0].role}</span>
-              <strong className="block font-serif text-4xl lg:text-6xl uppercase text-[#0e1f33] mt-2 mb-5">{team[0].name}</strong>
+              <strong className="block font-serif text-3xl lg:text-5xl uppercase text-[#0e1f33] mt-2 mb-5">{team[0].name}</strong>
               <p className="text-[#4a5568] text-lg leading-relaxed mb-8 max-w-xl">
                 Bei uns sprechen Sie direkt mit dem Chef – von der ersten Beratung bis zur Übergabe.
               </p>
